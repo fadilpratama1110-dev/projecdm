@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finanku- Finan Management App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div class="header-left">
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+        </svg>
+        <span>Finanku</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-notification" id="headerNotificationBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span class="notification-badge" id="notificationBadge">0</span>
+      </div>
+
+      <!-- NOTIFICATION DROPDOWN -->
+      <div id="notificationDropdown" class="notification-dropdown">
+        <div class="notification-dropdown-header">
+          <h3>Notifikasi</h3>
+          <button class="notification-clear" id="clearNotifications">Hapus Semua</button>
+        </div>
+        <div class="notification-list" id="notificationList"></div>
+      </div>
+
+      <div class="user-profile">
+        <div class="user-avatar" id="userAvatar">FA</div>
+        <div class="user-info">
+          <p id="userName">Fadil dan Arman</p>
+          <p>Pengguna</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST CONTAINER -->
+  <div id="notificationContainer" class="notification-container"></div>
+
+  <div class="wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <ul class="sidebar-menu">
+        <li>
+          <a href="#" data-page="dashboard">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h18M3 6h18M3 18h18M3 9v6M21 9v6"/>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="#" data-page="transactions">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/>
+              <path d="M9 12h6M9 16h6"/>
+            </svg>
+            Transaksi
+          </a>
+        </li>
+        <li>
+          <a href="#" data-page="add">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Tambah
+          </a>
+        </li>
+        <li>
+          <a href="#" data-page="stats">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v18h18"/>
+              <path d="M18 17V9M13 17v-3M8 17V7"/>
+            </svg>
+            Statistik
+          </a>
+        </li>
+        <li>
+          <a href="#" data-page="settings">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m2.12 2.12l4.24 4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m2.12-2.12l4.24-4.24M19.78 19.78l-4.24-4.24m-2.12-2.12l-4.24-4.24"/>
+            </svg>
+            Pengaturan
+          </a>
+        </li>
+      </ul>
+
+      <div style="position: absolute; bottom: 30px; left: 20px; right: 20px; padding-top: 20px; border-top: 1px solid var(--border-gray); font-size: 12px; color: var(--text-light);">
+        <p>©Finanku</p>
+        <p>finanku management app</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <div id="alertContainer"></div>
+
+      <!-- DASHBOARD SECTION -->
+      <section id="dashboard" class="section"></section>
+
+      <!-- TRANSACTIONS SECTION -->
+      <section id="transactions" class="section"></section>
+
+      <!-- ADD TRANSACTION SECTION -->
+      <section id="add" class="section"></section>
+
+      <!-- STATS SECTION -->
+      <section id="stats" class="section"></section>
+
+      <!-- SETTINGS SECTION -->
+      <section id="settings" class="section"></section>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/transaction.js"></script>
+  <script src="js/notification.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
